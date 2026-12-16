@@ -56,17 +56,37 @@ If a placement fails, it backtracks.
 
 ---
 
-## Project Structure
+## Build and run
 
-  Exam_TimeTable_Generator/ <br>
-  │── menu_exam_timetable.c <br>
-  │── README.md <br>
-  └── (optional files) <br>
+From the repository root, compile [the scheduler](exam_timetable_random_names.c) with GCC.
 
----
+```sh
+gcc -std=c11 exam_timetable_random_names.c -o timetable
+./timetable
+```
 
+In Windows PowerShell, run `.\timetable.exe` after compiling.
 
----
+## Try a two-exam schedule
+
+Enter these values in order, one per prompt.
+
+```text
+2
+1
+2
+2027 01 04
+2027 01 05
+y
+Hall
+200
+n
+n
+n
+0
+```
+
+This gives two exams and two faculty members one shared room called Hall. The last four answers use generated faculty and subject data, skip automatic conflicts and specify zero manual conflict pairs. Check that both exams use Hall at different times, even without an explicit conflict.
 
 ## Input Flow
 
@@ -83,9 +103,6 @@ The program prompts for:
    - Exam conflict groups  
 
 After input collection, the algorithm generates a complete timetable.
-
----
-
 
 ---
 
